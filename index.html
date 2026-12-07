@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A1 Granite &amp; Marble — Custom Granite, Marble, Quartz &amp; Quartzite Countertops</title>
+<meta name="description" content="Custom granite, marble, quartz and quartzite countertops for kitchens and bathrooms. Showrooms in Calgary, Edmonton, Red Deer and Saskatoon.">
+<link rel="icon" href="https://a1granite.com/wp-content/uploads/2016/07/cropped-favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#ff6c00; --orange-d:#e65f00; --orange-soft:#fff1e6;
+  --white:#ffffff; --bg:#f8f6f3; --ink:#16191c; --ink-2:#22272c; --mute:#7d7a75;
+  --line:rgba(22,25,28,.1); --line-d:rgba(255,255,255,.12);
+  --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1);
+  --bw:200px; --bh:120px; --d:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.tight{font-family:"Inter Tight",Inter,sans-serif}
+::selection{background:var(--orange);color:#fff}
+
+/* ---------- HEADER ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:60;height:74px;display:flex;align-items:center;gap:18px;padding:0 28px;transition:background .4s,box-shadow .4s,height .4s}
+.hdr.solid{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);height:64px}
+.logo{display:flex;align-items:center;flex:0 0 auto}
+.logo img{height:30px;width:auto}
+.hdr .grow{flex:1;display:flex;justify-content:center}
+.search{position:relative;width:360px;max-width:100%}
+.search .bar{display:flex;align-items:center;gap:10px;height:44px;padding:0 8px 0 16px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.search .bar:focus-within{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,108,0,.14)}
+.search svg{flex:0 0 auto;color:var(--mute)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 14px Inter;color:var(--ink)}
+.search input::placeholder{color:#9a968f}
+.kbd{font:600 11px Inter;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:#fff}
+.results{position:absolute;top:52px;left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 24px 60px -18px rgba(22,25,28,.35),0 0 0 1px var(--line);padding:6px;opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.25s var(--out);max-height:360px;overflow:auto}
+.results.show{opacity:1;transform:none;pointer-events:auto}
+.res{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:12px;cursor:pointer}
+.res img{width:46px;height:30px;border-radius:5px;object-fit:cover;background:#eee}
+.res b{font:600 14px Inter;display:block}
+.res small{font:500 11px Inter;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.res.sel,.res:hover{background:var(--orange-soft)}
+.res mark{background:rgba(255,108,0,.24);color:inherit;border-radius:3px;padding:0 1px}
+.res .in{margin-left:auto;font:600 10px Inter;color:var(--orange);text-transform:uppercase;letter-spacing:.08em}
+.empty{padding:16px;color:var(--mute);font-size:14px}
+.pill{height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:999px;font:600 14px Inter;white-space:nowrap;transition:transform .35s var(--spring),background .2s,color .2s,box-shadow .2s}
+.pill:active{transform:scale(.95)}
+.pill.light{background:#fff;border:1px solid var(--line)}
+.pill.light:hover{border-color:var(--ink)}
+.pill.orange{background:var(--orange);color:#fff;box-shadow:0 10px 24px -10px rgba(255,108,0,.8)}
+.pill.orange:hover{background:var(--orange-d)}
+.pill.dark{background:var(--ink);color:#fff}
+.pill.dark:hover{background:#000}
+.count{min-width:22px;height:22px;border-radius:99px;background:var(--orange);color:#fff;font:700 12px Inter;display:grid;place-items:center;padding:0 6px;transition:transform .4s var(--spring)}
+.count.bump{transform:scale(1.45)}
+.right{display:flex;gap:10px;align-items:center;position:relative}
+.burger{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.samples-dd{position:absolute;top:54px;right:54px;width:300px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 24px 60px -18px rgba(22,25,28,.35),0 0 0 1px var(--line);opacity:0;transform:translateY(-8px);pointer-events:none;transition:.3s var(--out)}
+.samples-dd.show{opacity:1;transform:none;pointer-events:auto}
+.samples-dd h4{font:600 13px Inter;margin-bottom:10px;display:flex;justify-content:space-between}
+.samples-dd .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.samples-dd .sm{cursor:pointer;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:1.6;background:#eee}
+.samples-dd .sm img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--out)}
+.samples-dd .sm:hover img{transform:scale(1.08)}
+.samples-dd .sm span{position:absolute;left:4px;bottom:3px;font:600 9px Inter;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.samples-dd .none{font-size:13px;color:var(--mute);line-height:1.5}
+.samples-dd .pill{width:100%;justify-content:center;margin-top:12px;height:40px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:
+  radial-gradient(1100px 600px at 50% 55%,#fff 0%,rgba(255,255,255,0) 70%),var(--bg)}
+#stage{position:absolute;inset:0;perspective:1900px;touch-action:none;z-index:1}
+.slab{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);transform-style:preserve-3d;will-change:transform,opacity;cursor:grab;--gx:0%}
+.slab:active{cursor:grabbing}
+.s3d{position:absolute;inset:0;transform-style:preserve-3d}
+.f{position:absolute;left:50%;top:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.f.front{width:var(--bw);height:var(--bh);margin:calc(var(--bh)/-2) 0 0 calc(var(--bw)/-2);transform:translateZ(calc(var(--d)/2));border-radius:3px;overflow:hidden;background:var(--tone);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.f.front img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.f.front::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(0,0,0,.08));pointer-events:none}
+.f.front::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:120%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 47%,rgba(255,255,255,.15) 55%,transparent 66%);mix-blend-mode:soft-light;transform:translateX(var(--gx));pointer-events:none}
+.f.front .tag{position:absolute;left:8px;bottom:8px;font:600 10px Inter;letter-spacing:.04em;color:#fff;background:rgba(22,25,28,.62);backdrop-filter:blur(6px);padding:4px 8px;border-radius:99px;opacity:0;transform:translateY(4px);transition:.3s var(--out)}
+.slab.hov .tag{opacity:1;transform:none}
+.f.back{width:var(--bw);height:var(--bh);margin:calc(var(--bh)/-2) 0 0 calc(var(--bw)/-2);transform:rotateY(180deg) translateZ(calc(var(--d)/2));border-radius:3px;background:#6f6c68 var(--img) center/cover;overflow:hidden}
+.f.back::before{content:"";position:absolute;inset:0;background:rgba(70,66,62,.82);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.55' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .45 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E")}
+.f.back .stk{position:absolute;right:10px;top:10px;background:var(--orange);color:#fff;font:700 calc(var(--bw)*.05) "Inter Tight";padding:.5em .8em;border-radius:4px;line-height:1.2;transform:rotate(3deg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.f.back .stk small{display:block;font:500 .7em Inter;opacity:.85}
+.f.e{background:var(--tone) var(--img) center/900% auto}
+.f.e::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(0,0,0,.12) 60%,rgba(0,0,0,.25))}
+.f.r,.f.l{width:var(--d);height:var(--bh);margin:calc(var(--bh)/-2) 0 0 calc(var(--d)/-2)}
+.f.r{transform:rotateY(90deg) translateZ(calc(var(--bw)/2))}
+.f.l{transform:rotateY(-90deg) translateZ(calc(var(--bw)/2))}
+.f.t,.f.b{width:var(--bw);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--bw)/-2)}
+.f.t{transform:rotateX(90deg) translateZ(calc(var(--bh)/2))}
+.f.b{transform:rotateX(-90deg) translateZ(calc(var(--bh)/2))}
+.f.t::after{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(0,0,0,.05))}
+.shadow{position:absolute;left:0;top:0;width:var(--bw);height:calc(var(--bh)*.36);border-radius:50%;background:rgba(58,44,28,.38);filter:blur(16px);pointer-events:none;will-change:transform,opacity}
+
+.copy{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;text-align:center;width:min(92vw,980px);pointer-events:none;transition:transform 1s var(--out),opacity .5s}
+.hero.grid .copy{transform:translate(-50%,calc(-50% - 23vh)) scale(.56)}
+body.focus .copy{opacity:0;transform:translate(-50%,-50%) scale(.96)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:18px;background:rgba(255,255,255,.75);padding:7px 14px;border-radius:99px;border:1px solid rgba(255,108,0,.25)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,108,0,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,108,0,0)}}
+h1{font:500 clamp(40px,5.6vw,92px)/1.02 "Inter Tight";letter-spacing:-.045em}
+h1 .ln{display:block;overflow:hidden;padding:.04em 0 .06em}
+h1 .ln>span{display:inline-block;transform:translateY(110%);animation:rise 1.1s var(--out) forwards}
+h1 .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+h1 em{font-style:normal;color:var(--orange)}
+.mini{display:inline-block;width:.95em;height:.6em;vertical-align:.02em;margin:0 .12em;perspective:400px;pointer-events:auto;cursor:pointer;transition:transform .5s var(--spring)}
+.mini:hover{transform:scale(1.12)}
+.mini .mi,.mini .mf{display:block}
+.mini .mi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotate(-9deg) rotateY(var(--mr,0deg));transition:transform .9s var(--spring)}
+.mini .mf{position:absolute;inset:0;border-radius:.06em;background:#ccc center/cover;backface-visibility:hidden;box-shadow:0 .03em 0 #b8b2a8,0 .06em 0 #a39d93,0 .14em .2em rgba(58,44,28,.3)}
+.mini .mf.b{transform:rotateY(180deg)}
+.sub{margin:22px auto 0;max-width:560px;color:var(--mute);font:400 clamp(15px,1.25vw,18px)/1.55 Inter}
+.ctas{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ctas .pill,.chips button{pointer-events:auto}
+.cta{height:48px;padding:0 8px 0 22px}
+.cta .arr{width:34px;height:34px;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:transform .45s var(--spring)}
+.cta:hover .arr{transform:rotate(-45deg)}
+.chips{margin-top:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips button{height:36px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.8);border:1px solid var(--line);font:500 13px Inter;display:inline-flex;gap:7px;align-items:center;transition:.25s var(--out)}
+.chips button sup{font:600 10px Inter;color:var(--mute);top:0}
+.chips button:hover{border-color:var(--ink)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips button.on sup{color:var(--orange)}
+.chips button .dot{width:10px;height:10px;border-radius:50%;background:center/cover}
+
+.corner{position:absolute;z-index:6;transition:opacity .4s}
+.c-bl{left:28px;bottom:30px;font:500 12px Inter;color:var(--mute);line-height:1.7;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 16px;border-radius:16px;border:1px solid var(--line)}
+.c-bl b{color:var(--ink);font-weight:600}
+.c-bl .stars{color:var(--orange);letter-spacing:1px}
+.c-br{right:28px;bottom:24px}
+.seg{display:flex;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:99px;padding:4px;position:relative}
+.seg button{position:relative;z-index:1;height:34px;padding:0 16px;font:600 13px Inter;border-radius:99px;transition:color .3s;display:flex;gap:6px;align-items:center}
+.seg .knob{position:absolute;top:4px;bottom:4px;left:4px;border-radius:99px;background:var(--ink);transition:transform .5s var(--spring),width .5s var(--spring)}
+.seg button.on{color:#fff}
+.scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue i{width:22px;height:34px;border:1.5px solid currentColor;border-radius:12px;position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--orange);animation:wheel 1.6s infinite}
+@keyframes wheel{60%{transform:translateY(9px);opacity:0}100%{opacity:0}}
+body.focus .corner,body.focus .scrollcue{opacity:0;pointer-events:none}
+.hero.grid .scrollcue{opacity:0}
+
+.tip{position:fixed;left:0;top:0;z-index:70;pointer-events:none;background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px;font:500 12px Inter;white-space:nowrap;opacity:0;transform:translate(-50%,-140%) scale(.9);transition:opacity .2s,transform .3s var(--spring)}
+.tip b{font-weight:600}
+.tip span{color:var(--orange);margin-left:6px}
+.tip.show{opacity:1;transform:translate(-50%,-150%) scale(1)}
+
+/* focus */
+.fpanel{position:absolute;left:57%;top:50%;transform:translateY(-50%);width:min(38vw,520px);z-index:8;pointer-events:none}
+.fpanel>*{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .7s var(--out)}
+body.focus .fpanel{pointer-events:auto}
+body.focus .fpanel>*{opacity:1;transform:none}
+body.focus .fpanel>*:nth-child(2){transition-delay:.06s}body.focus .fpanel>*:nth-child(3){transition-delay:.12s}body.focus .fpanel>*:nth-child(4){transition-delay:.18s}body.focus .fpanel>*:nth-child(5){transition-delay:.24s}body.focus .fpanel>*:nth-child(6){transition-delay:.3s}
+.fp-cat{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.fp-title{font:600 clamp(34px,4vw,62px)/1 "Inter Tight";letter-spacing:-.04em;margin:12px 0 8px}
+.fp-by{color:var(--mute);font-size:15px}
+.fp-meta{display:flex;margin:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fp-meta div{flex:1;padding:14px 0}
+.fp-meta div+div{padding-left:16px;border-left:1px solid var(--line)}
+.fp-meta small{display:block;font:500 11px Inter;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.fp-meta b{font:600 15px "Inter Tight"}
+.fp-note{font-size:16px;line-height:1.6;color:#4a4844;max-width:460px}
+.fp-btns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.fp-btns .pill.out{border:1.5px solid var(--ink)}
+.fp-btns .pill.out:hover{background:var(--ink);color:#fff}
+.fp-btns .pill.added{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.fctrl{position:absolute;z-index:9;opacity:0;pointer-events:none;transition:opacity .4s}
+body.focus .fctrl{opacity:1;pointer-events:auto}
+.fclose{left:28px;top:92px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .4s var(--spring)}
+.fclose:hover{transform:rotate(90deg)}
+.fnav{left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:center}
+.fnav button{width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s var(--spring)}
+.fnav button:hover{transform:scale(1.1);border-color:var(--ink)}
+.fnav span{font:600 13px Inter;color:var(--mute);min-width:56px;text-align:center}
+
+.flyer{position:fixed;z-index:90;pointer-events:none;border-radius:4px;background:center/cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:95;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font:500 14px Inter;transition:.45s var(--spring);pointer-events:none;display:flex;gap:8px;align-items:center}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.kick{font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:22px;height:2px;background:var(--orange)}
+.h2{font:500 clamp(32px,4.2vw,64px)/1.04 "Inter Tight";letter-spacing:-.04em;margin-top:14px}
+.h2 em{font-style:normal;color:var(--orange)}
+.lead{color:var(--mute);font-size:17px;line-height:1.65;max-width:560px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--out),transform 1.1s var(--out)}
+.rv.in{opacity:1;transform:none}
+
+.marq{background:var(--orange);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:3;box-shadow:0 18px 40px -20px rgba(255,108,0,.7)}
+.marq .tr{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;font:600 clamp(18px,2vw,28px) "Inter Tight";letter-spacing:-.02em;white-space:nowrap}
+.marq .tr span{display:flex;align-items:center;gap:44px}
+.marq .tr span::after{content:"✦";font-size:.7em;opacity:.8}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.about{padding:130px 0 110px}
+.about .grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.about .lead+.lead{margin-top:14px}
+.about .pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1.05;box-shadow:0 40px 80px -40px rgba(22,25,28,.5);transform-style:preserve-3d}
+.about .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform .2s}
+.about .badge{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.about .badge b{font:600 34px "Inter Tight";color:var(--orange);letter-spacing:-.03em}
+.about .badge small{font:500 13px Inter;color:var(--mute);line-height:1.35}
+.origins{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.origins span{font:500 13px Inter;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid var(--line)}
+.stats div{padding:28px 0 0}
+.stats div+div{padding-left:28px;border-left:1px solid var(--line)}
+.stats b{font:500 clamp(40px,4.6vw,68px)/1 "Inter Tight";letter-spacing:-.05em;display:block}
+.stats b sup{font-size:.45em;color:var(--orange);vertical-align:top;margin-left:2px}
+.stats small{color:var(--mute);font-size:14px;margin-top:8px;display:block}
+
+/* materials (dark) */
+.mats{background:var(--ink);color:#fff;padding:120px 0;border-radius:40px 40px 0 0;overflow:hidden}
+.mats .lead{color:#a8a6a2}
+.mats .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;perspective:1200px}
+.mcard{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:.72;transform-style:preserve-3d;transition:transform .5s var(--out);background:#222;cursor:pointer;--rx:0deg;--ry:0deg;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.mcard .bgi{position:absolute;inset:-6%;background:center/cover;transition:transform .8s var(--out)}
+.mcard:hover .bgi{transform:scale(1.08)}
+.mcard::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,25,28,0) 30%,rgba(22,25,28,.92));z-index:1}
+.mcard .glare{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:overlay}
+.mcard:hover .glare{opacity:1}
+.mcard .body{position:absolute;left:0;right:0;bottom:0;padding:24px;z-index:3;transform:translateZ(40px)}
+.mcard .no{position:absolute;top:20px;left:22px;z-index:3;font:600 12px Inter;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.mcard .cnt{position:absolute;top:16px;right:16px;z-index:3;font:600 12px Inter;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);padding:6px 12px;border-radius:99px}
+.mcard h3{font:600 30px "Inter Tight";letter-spacing:-.03em}
+.mcard p{font-size:13.5px;line-height:1.55;color:#cfccc7;margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--out),opacity .4s}
+.mcard:hover p,.mcard:focus-within p{max-height:160px;opacity:1}
+.mcard .go{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font:600 13px Inter;color:var(--orange)}
+
+/* visualizer */
+.vis{background:var(--ink);color:#fff;padding:40px 0 120px}
+.vbox{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;margin-top:50px;align-items:stretch}
+.vstage{position:relative;border-radius:28px;background:radial-gradient(120% 90% at 50% 20%,#3a3f45 0%,#1d2125 60%,#15181b 100%);min-height:540px;overflow:hidden;perspective:1500px;touch-action:none;cursor:grab;border:1px solid var(--line-d)}
+.vstage:active{cursor:grabbing}
+.vstage .hint{position:absolute;left:20px;top:18px;font:500 12px Inter;color:#9a9893;display:flex;gap:8px;align-items:center;z-index:2}
+.vstage .vname{position:absolute;left:20px;bottom:18px;z-index:2}
+.vstage .vname small{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.vstage .vname b{display:block;font:600 28px "Inter Tight";letter-spacing:-.03em;margin-top:4px}
+.vstage .rot{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;gap:6px}
+.vstage .rot button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line-d);display:grid;place-items:center}
+.vstage .rot button:hover{background:rgba(255,255,255,.16)}
+.iso{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.island{position:absolute;left:0;top:0;transform-style:preserve-3d;--stone:none;--cab:#f3f2ef}
+.box{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.vf{position:absolute;left:0;top:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.vf::after{content:"";position:absolute;inset:0;pointer-events:none}
+.vf.ft::after{background:rgba(0,0,0,.06)}
+.vf.rt::after,.vf.lf::after{background:rgba(0,0,0,.2)}
+.vf.bk::after{background:rgba(0,0,0,.3)}
+.vf.bt::after{background:rgba(0,0,0,.45)}
+.vf.tp::after{background:linear-gradient(120deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(0,0,0,.08))}
+.stone .vf{background:#bbb var(--stone) center/cover}
+.stone .vf.ft,.stone .vf.bk,.stone .vf.lf{background-size:cover}
+.cab .vf{background:var(--cab)}
+.island .edge::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.island[data-edge=eased] .edge::before{background:linear-gradient(180deg,rgba(255,255,255,.7) 0 2px,transparent 2px calc(100% - 2px),rgba(0,0,0,.35) calc(100% - 2px))}
+.island[data-edge=bevel] .edge::before{background:linear-gradient(180deg,rgba(255,255,255,.55) 0 38%,rgba(0,0,0,.05) 38%)}
+.island[data-edge=bullnose] .edge::before{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.1) 35%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.5))}
+.island[data-edge=ogee] .edge::before{background:linear-gradient(180deg,rgba(255,255,255,.6) 0,rgba(0,0,0,.2) 30%,rgba(255,255,255,.35) 55%,rgba(0,0,0,.45))}
+.doors{position:absolute;inset:8px 8px 22px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:.28fr 1fr;gap:5px;z-index:1}
+.doors i{display:block;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.2);position:relative}
+.doors i::after{content:"";position:absolute;width:30%;height:3px;left:35%;top:22%;border-radius:2px;background:rgba(40,40,40,.55)}
+.doors i.tall::after{width:3px;height:26%;top:12%;left:auto;right:12%}
+.doors i.tall.l::after{right:auto;left:12%}
+.kickp{position:absolute;left:0;right:0;bottom:0;height:16px;background:rgba(0,0,0,.45);z-index:1}
+.floor{position:absolute;left:0;top:0;width:1000px;height:700px;margin:-350px 0 0 -500px;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.25) 45%,transparent 72%);pointer-events:none}
+.sweep{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,108,0,.25) 45%,rgba(255,255,255,.35) 50%,transparent 62%);transform:translateX(-120%)}
+.sweep.go{animation:sw .9s var(--out)}
+@keyframes sw{to{transform:translateX(120%)}}
+.vpanel{background:#1e2226;border:1px solid var(--line-d);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.vpanel h4{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#9a9893;margin-bottom:10px;display:flex;justify-content:space-between}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap}
+.vtabs button{height:32px;padding:0 12px;border-radius:99px;font:500 12.5px Inter;background:rgba(255,255,255,.06);color:#d4d2ce;transition:.2s}
+.vtabs button.on{background:var(--orange);color:#fff}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:228px;overflow:auto;padding:2px 4px 2px 2px;margin-top:12px;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.sw button{position:relative;aspect-ratio:1.25;border-radius:9px;overflow:hidden;background:#333;outline:2px solid transparent;outline-offset:2px;transition:outline-color .2s,transform .3s var(--spring)}
+.sw button img{width:100%;height:100%;object-fit:cover}
+.sw button:hover{transform:scale(1.06)}
+.sw button.on{outline-color:var(--orange)}
+.sw button span{position:absolute;inset:auto 0 0;font:600 8.5px Inter;padding:10px 4px 3px;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;flex:1;min-width:58px;border-radius:14px;background:rgba(255,255,255,.05);font:500 11.5px Inter;color:#cfcdc9;border:1px solid transparent;transition:.2s}
+.opts button.on{border-color:var(--orange);background:rgba(255,108,0,.1);color:#fff}
+.opts svg{width:34px;height:18px}
+.cabs{display:flex;gap:10px}
+.cabs button{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);outline:2px solid transparent;outline-offset:3px;transition:transform .3s var(--spring)}
+.cabs button:hover{transform:scale(1.1)}
+.cabs button.on{outline-color:var(--orange)}
+.vact{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.vact .pill{flex:1;justify-content:center}
+.vact .pill.ghost{background:rgba(255,255,255,.08);color:#fff}
+.vact .pill.ghost:hover{background:rgba(255,255,255,.16)}
+.vact .pill.added{background:#1f8a4c}
+
+/* services */
+.serv{padding:130px 0 60px;background:var(--bg);border-radius:40px 40px 0 0;margin-top:-40px;position:relative;z-index:2}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.scard{border-radius:26px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .6s var(--out),box-shadow .6s var(--out);display:flex;flex-direction:column}
+.scard:hover{transform:translateY(-8px);box-shadow:0 40px 70px -40px rgba(22,25,28,.45)}
+.scard .im{aspect-ratio:1.45;overflow:hidden}
+.scard .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
+.scard:hover .im img{transform:scale(1.07)}
+.scard .tx{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.scard h3{font:600 24px "Inter Tight";letter-spacing:-.03em}
+.scard p{color:var(--mute);line-height:1.6;font-size:15px;margin-top:8px;flex:1}
+.scard .go{margin-top:18px;display:inline-flex;gap:8px;align-items:center;font:600 14px Inter}
+.scard .go i{width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;transition:transform .4s var(--spring)}
+.scard:hover .go i{transform:rotate(-45deg)}
+
+.why{padding:80px 0 120px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.wcard{padding:32px 28px;border-radius:26px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;transition:background .4s,color .4s}
+.wcard .ic{width:52px;height:52px;border-radius:16px;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;transition:.4s}
+.wcard h3{font:600 22px "Inter Tight";letter-spacing:-.02em;margin-top:22px}
+.wcard p{color:var(--mute);line-height:1.6;margin-top:10px;font-size:15px;transition:color .4s}
+.wcard:hover{background:var(--orange);color:#fff}
+.wcard:hover p{color:rgba(255,255,255,.9)}
+.wcard:hover .ic{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:80px;counter-reset:st}
+.step{padding:26px 24px 0 0;border-top:2px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--orange);transition:width 1.2s var(--out)}
+.steps.in .step::before{width:100%}
+.steps.in .step:nth-child(2)::before{transition-delay:.25s}.steps.in .step:nth-child(3)::before{transition-delay:.5s}.steps.in .step:nth-child(4)::before{transition-delay:.75s}
+.step small{font:600 12px Inter;color:var(--orange);letter-spacing:.1em}
+.step h4{font:600 20px "Inter Tight";margin:10px 0 6px;letter-spacing:-.02em}
+.step p{color:var(--mute);font-size:14.5px;line-height:1.55}
+
+/* reviews */
+.revs{padding:110px 0;background:#fff;overflow:hidden}
+.revs .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.gscore{display:flex;align-items:center;gap:18px;background:var(--bg);border-radius:22px;padding:18px 22px;border:1px solid var(--line)}
+.gscore b{font:600 52px/1 "Inter Tight";letter-spacing:-.04em}
+.gscore .st{color:var(--orange);font-size:18px;letter-spacing:2px}
+.gscore small{color:var(--mute);font-size:13px}
+.rtrack{display:flex;gap:18px;margin-top:50px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4vw 30px;margin-left:-4vw;margin-right:-4vw;scrollbar-width:none;cursor:grab}
+.rtrack::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 min(380px,82vw);scroll-snap-align:start;background:var(--bg);border-radius:24px;padding:28px;border:1px solid var(--line);transition:transform .5s var(--spring)}
+.rcard:hover{transform:translateY(-6px) rotate(-.6deg)}
+.rcard .st{color:var(--orange);letter-spacing:2px}
+.rcard q{display:block;font:500 19px/1.45 "Inter Tight";letter-spacing:-.01em;margin:16px 0 22px;quotes:"“" "”"}
+.rcard .who{display:flex;align-items:center;gap:12px}
+.rcard .av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 15px "Inter Tight"}
+.rcard .who b{font-size:14px;display:block}
+.rcard .who small{color:var(--mute);font-size:12px}
+
+/* locations */
+.locs{padding:120px 0;background:var(--bg)}
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .5s var(--out),border-color .3s}
+.lcard:hover{transform:translateY(-6px);border-color:var(--orange)}
+.lcard .city{font:600 26px "Inter Tight";letter-spacing:-.03em;display:flex;justify-content:space-between;align-items:center}
+.lcard .city span{font:600 11px Inter;letter-spacing:.1em;color:var(--orange);background:var(--orange-soft);padding:5px 10px;border-radius:99px}
+.lcard address{font-style:normal;color:#55524d;line-height:1.55;font-size:14.5px}
+.lcard .ph{font:600 20px "Inter Tight";color:var(--ink);display:flex;align-items:center;gap:8px}
+.lcard .ph:hover{color:var(--orange)}
+.lcard .hrs{font-size:13px;color:var(--mute);line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+.lcard .hrs b{color:var(--ink);font-weight:600}
+.lcard .open{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter}
+.lcard .open i{width:8px;height:8px;border-radius:50%;background:#bbb}
+.lcard .open.yes i{background:#1fa35a;box-shadow:0 0 0 4px rgba(31,163,90,.18)}
+.lcard .map{margin-top:auto;font:600 13px Inter;display:inline-flex;gap:6px;align-items:center;color:var(--orange)}
+.areas{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.areas div{font-size:14px;color:var(--mute);line-height:1.9}
+.areas b{display:block;color:var(--ink);font:600 13px Inter;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.areas a:hover{color:var(--orange)}
+
+/* contact */
+.contact{padding:0 0 100px;background:var(--bg)}
+.cbox{background:var(--orange);color:#fff;border-radius:36px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.1fr;gap:50px;position:relative;overflow:hidden}
+.cbox::after{content:"A1";position:absolute;right:-30px;bottom:-110px;font:700 380px/1 "Inter Tight";letter-spacing:-.08em;color:rgba(255,255,255,.08);pointer-events:none}
+.cbox .h2{color:#fff}
+.cbox .lead{color:rgba(255,255,255,.88);margin-top:16px}
+.cbox .big{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.cbox .big a{font:600 clamp(22px,2.4vw,32px) "Inter Tight";letter-spacing:-.02em;display:inline-flex;gap:10px;align-items:center}
+.cbox .big a:hover{text-decoration:underline;text-underline-offset:6px}
+form.q{background:#fff;color:var(--ink);border-radius:26px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+form.q label{display:flex;flex-direction:column;gap:6px;font:600 12px Inter;color:var(--mute)}
+form.q label.full{grid-column:1/-1}
+form.q input,form.q select,form.q textarea{font:500 15px Inter;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);outline:0;transition:border-color .2s,box-shadow .2s;resize:vertical}
+form.q input:focus,form.q select:focus,form.q textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,108,0,.12)}
+form.q .stones{display:flex;flex-wrap:wrap;gap:6px;min-height:20px}
+form.q .stones span{display:inline-flex;gap:6px;align-items:center;background:var(--orange-soft);color:var(--orange-d);font:600 12px Inter;padding:5px 10px;border-radius:99px}
+form.q .stones span button{font-size:14px;line-height:1;color:inherit}
+form.q .stones em{font:400 13px Inter;color:var(--mute);font-style:normal}
+form.q .pill{grid-column:1/-1;justify-content:center;height:52px;font-size:15px}
+form.q .fine{grid-column:1/-1;font-size:12px;color:var(--mute);text-align:center}
+
+footer{background:var(--ink);color:#bdbab5;padding:70px 0 34px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+footer .flogo{background:#fff;display:inline-block;padding:12px 16px;border-radius:14px}
+footer .flogo img{height:26px}
+footer p{font-size:14px;line-height:1.7;margin-top:18px;max-width:340px}
+footer h5{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer ul{list-style:none;font-size:14px;line-height:2.1}
+footer a:hover{color:var(--orange)}
+footer .base{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-d);display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:10px}
+
+/* menu overlay */
+.menu{position:fixed;inset:0;z-index:80;background:var(--ink);color:#fff;clip-path:circle(0 at calc(100% - 50px) 37px);transition:clip-path .8s var(--out);display:flex;flex-direction:column;padding:100px 6vw 40px;overflow:auto}
+.menu.open{clip-path:circle(150% at calc(100% - 50px) 37px)}
+.menu nav a{display:block;font:500 clamp(36px,6vw,72px)/1.12 "Inter Tight";letter-spacing:-.04em;opacity:.9;transition:color .2s,transform .4s var(--out)}
+.menu nav a:hover{color:var(--orange);transform:translateX(12px)}
+.menu nav a small{font:500 13px Inter;color:#8e8b86;margin-left:12px;letter-spacing:0}
+.menu .mfoot{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:40px;font-size:14px;color:#aaa;line-height:1.7}
+.menu .mfoot b{color:#fff;display:block}
+.menu .mfoot a:hover{color:var(--orange)}
+.mclose{position:absolute;right:28px;top:15px;width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .mgrid{grid-template-columns:repeat(2,1fr)} .mcard{aspect-ratio:1}
+  .mcard p{max-height:160px;opacity:1}
+  .vbox{grid-template-columns:1fr} .lgrid{grid-template-columns:repeat(2,1fr)}
+  .search{width:280px}
+}
+@media (max-width:760px){
+  .hdr{padding:0 14px;gap:8px;height:64px}
+  .logo img{height:22px}
+  .hdr .grow{position:fixed;left:14px;right:14px;top:70px;transition:opacity .3s}
+  .hdr.solid .grow,body.focus .hdr .grow{opacity:0;pointer-events:none}
+  .search{width:100%}
+  .search .bar{height:42px}
+  .kbd,.callpill .t,.shelfpill .t{display:none}
+  .pill{padding:0 13px}
+  .samples-dd{right:0;width:min(300px,92vw)}
+  h1{font-size:10.2vw}
+  .copy{top:52%}
+  .eyebrow{display:none}
+  .chips{margin-top:14px}
+  .chips button{height:32px;font-size:12px}
+  .hero.grid .copy{transform:translate(-50%,calc(-50% - 27vh)) scale(.62)}
+  .sub{font-size:14.5px;margin-top:14px}
+  .c-bl,.scrollcue{display:none}
+  .c-br{right:50%;transform:translateX(50%);bottom:18px}
+  .fpanel{left:20px;right:20px;width:auto;top:auto;bottom:90px;transform:none}
+  .fp-note{display:none}
+  .fp-title{font-size:34px;margin:6px 0 4px}
+  .fp-meta{margin:12px 0}
+  .fp-meta div{padding:10px 0}
+  .fp-meta div+div{padding-left:10px}
+  .fp-meta small{font-size:9.5px;letter-spacing:.04em}
+  .fp-meta b{font-size:13px}
+  .fp-by{font-size:13px}
+  .fp-btns{margin-top:14px}
+  .fp-btns .pill{flex:1;justify-content:center;padding:0 10px;font-size:13px}
+  .fclose{top:76px;left:16px}
+  .fnav{bottom:20px}
+  .about{padding:90px 0 70px}
+  .about .grid2{grid-template-columns:1fr;gap:40px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:50px}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div{padding-bottom:20px}
+  .mats{padding:80px 0;border-radius:28px 28px 0 0}
+  .mgrid{grid-template-columns:1fr;gap:14px} .mcard{aspect-ratio:1.3}
+  .vstage{min-height:400px}
+  .sw{grid-template-columns:repeat(4,1fr)}
+  .sgrid,.wgrid,.steps,.lgrid,.areas{grid-template-columns:1fr}
+  .areas{grid-template-columns:1fr 1fr}
+  .step{padding-bottom:22px}
+  .cbox{grid-template-columns:1fr;gap:30px;border-radius:28px}
+  form.q{grid-template-columns:1fr;padding:20px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .menu .mfoot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:440px){
+  .callpill{display:none}
+  .logo img{height:18px}
+}
+@media (prefers-reduced-motion:reduce){.marq .tr{animation-duration:120s}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <a class="logo" href="#top" aria-label="A1 Granite &amp; Marble Ltd. — home"><img src="https://a1granite.com/wp-content/uploads/2016/07/a1-granite-marble-logo-001.png" alt="A1 Granite &amp; Marble Ltd."></a>
+  <div class="grow">
+    <div class="search" id="search">
+      <div class="bar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="text" autocomplete="off" placeholder="Search 75 granite, marble &amp; quartz stones" aria-label="Search stones">
+        <span class="kbd">/</span>
+      </div>
+      <div class="results" id="results" role="listbox"></div>
+    </div>
+  </div>
+  <div class="right">
+    <button class="pill light shelfpill" id="shelfBtn" aria-label="My samples">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/></svg>
+      <span class="t">My Samples</span><span class="count" id="count">0</span>
+    </button>
+    <a class="pill orange callpill" href="tel:+14032649990" aria-label="Call Calgary showroom">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+      <span class="t">(403) 264-9990</span>
+    </a>
+    <button class="burger" id="menuBtn" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    <div class="samples-dd" id="shelfDD"></div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div id="stage" aria-hidden="false"></div>
+
+  <div class="copy" id="copy">
+    <div class="eyebrow"><i></i>Calgary · Edmonton · Red Deer · Saskatoon</div>
+    <h1>
+      <span class="ln"><span>Stone Countertops,</span></span>
+      <span class="ln"><span>Custom <span class="mini" id="mini" title="Shuffle the slabs"><span class="mi"><span class="mf a"></span><span class="mf b"></span></span></span> <em>Cut for You.</em></span></span>
+    </h1>
+    <p class="sub">Granite, marble, quartz &amp; quartzite — sourced from Brazil, India and Italy, then custom fabricated for your kitchen, bathroom and more.</p>
+    <div class="ctas">
+      <button class="pill dark cta" id="ctaGrid"><span id="ctaLbl">Explore the Slabs</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <a class="pill light cta" style="padding:0 22px" href="#visualizer">Try the 3D Visualizer</a>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="corner c-bl">
+    <b>4.4</b> <span class="stars">★★★★★</span> &nbsp;77 Google reviews · 4 showrooms<br>
+    Drag to throw · Scroll to spin · Click to open
+  </div>
+  <div class="corner c-br">
+    <div class="seg" id="seg"><span class="knob"></span>
+      <button data-m="orbit" class="on"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="7"/></svg>Orbit</button>
+      <button data-m="grid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg>Grid</button>
+    </div>
+  </div>
+  <a class="scrollcue" href="#about"><i></i>Scroll</a>
+
+  <!-- focus view -->
+  <button class="fctrl fclose" id="fClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="fctrl fnav">
+    <button id="fPrev" aria-label="Previous stone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <span id="fIdx">1 / 12</span>
+    <button id="fNext" aria-label="Next stone"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="fpanel" id="fpanel">
+    <div class="fp-cat" id="fpCat"></div>
+    <div><h2 class="fp-title" id="fpTitle"></h2><div class="fp-by" id="fpBy"></div></div>
+    <div class="fp-meta"><div><small>Material</small><b id="fpMat"></b></div><div><small>Fabrication</small><b>Custom cut</b></div><div><small>Showrooms</small><b>4 cities</b></div></div>
+    <p class="fp-note" id="fpNote"></p>
+    <div class="fp-btns">
+      <button class="pill dark" id="fpTry">Try on 3D island</button>
+      <button class="pill out" id="fpAdd">Add to samples</button>
+      <button class="pill light" id="fpFlip" title="Flip the slab">↻ Flip</button>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="rv">
+        <div class="kick">Welcome to A1 Granite &amp; Marble</div>
+        <h2 class="h2">A decade of stone,<br><em>made to measure.</em></h2>
+        <p class="lead" style="margin-top:22px">With over a decade of experience in the granite, marble and quartz industry, we have been a reliable source for builders and homeowners in and around Calgary for 10+ years — supplying the best quality stone for residential and commercial properties.</p>
+        <p class="lead">We specialize in manufacturing customized granite, marble, quartzite and quartz, and offer a true custom service: high-standard, unique work for kitchens, bathrooms, furniture pieces, display units and table tops.</p>
+        <div class="origins"><span>🇧🇷 Brazil</span><span>🇮🇳 India</span><span>🇮🇹 Italy</span><span>Residential</span><span>Commercial</span></div>
+      </div>
+      <div class="rv">
+        <div class="pic" id="aboutPic"><img src="https://a1granite.com/wp-content/uploads/2018/09/home-banner-01.jpg" alt="Kitchen with a stone countertop by A1 Granite &amp; Marble" loading="lazy">
+          <div class="badge"><b>10+</b><small>years crafting<br>custom countertops</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div><b><span data-n="10">0</span><sup>+</sup></b><small>Years in the stone industry</small></div>
+      <div><b><span data-n="75">0</span><sup>+</sup></b><small>Granite, marble, quartz &amp; quartzite stones</small></div>
+      <div><b><span data-n="4">0</span></b><small>Showrooms across AB &amp; SK</small></div>
+      <div><b><span data-n="4.4" data-d="1">0</span><sup>★</sup></b><small>Google rating from 77 reviews</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="mats" id="stones">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kick">Our Products</div><h2 class="h2">Four stones.<br><em>Endless character.</em></h2></div>
+      <p class="lead">Every natural slab changes in colour and pattern with each order — making each piece unique. Hover a card, then open the full range.</p>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<!-- VISUALIZER -->
+<section class="vis" id="visualizer">
+  <div class="wrap">
+    <div class="rv"><div class="kick">3D Countertop Visualizer</div><h2 class="h2">See your stone<br><em>on a real island.</em></h2></div>
+    <div class="vbox rv">
+      <div class="vstage" id="vstage">
+        <div class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>Drag to rotate</div>
+        <div class="iso" id="iso"><div class="island" id="island" data-edge="eased"></div></div>
+        <div class="sweep" id="sweep"></div>
+        <div class="vname"><small id="vCat">Quartzite</small><b id="vName">Taj Mahal</b></div>
+        <div class="rot"><button id="rotL" aria-label="Rotate left">⟲</button><button id="rotR" aria-label="Rotate right">⟳</button></div>
+      </div>
+      <div class="vpanel">
+        <div>
+          <h4>Choose a stone <span id="vCount">75</span></h4>
+          <div class="vtabs" id="vtabs"></div>
+          <div class="sw" id="sw"></div>
+        </div>
+        <div><h4>Edge profile</h4><div class="opts" id="edges"></div></div>
+        <div><h4>Cabinet colour <span id="cabName">Warm White</span></h4><div class="cabs" id="cabs"></div></div>
+        <div class="vact">
+          <button class="pill ghost" id="vAdd">Add to samples</button>
+          <a class="pill orange" href="#contact" id="vQuote">Get a quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="serv" id="services">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Services</div><h2 class="h2">From slab to <em>finished room.</em></h2></div>
+    <div class="sgrid">
+      <a class="scard rv" href="https://a1granite.com/kitchen-remodeling/" target="_blank" rel="noopener">
+        <div class="im"><img src="https://a1granite.com/wp-content/uploads/2018/09/home-slide_02.jpg" alt="Kitchen island with waterfall stone countertop" loading="lazy"></div>
+        <div class="tx"><h3>Kitchen Remodeling</h3><p>Countertops, islands and waterfall edges cut to your exact layout — in granite, marble, quartz or quartzite.</p><span class="go"><i>→</i>Kitchen remodeling</span></div>
+      </a>
+      <a class="scard rv" href="https://a1granite.com/bathroom-remodeling/" target="_blank" rel="noopener">
+        <div class="im"><img src="https://a1granite.com/wp-content/uploads/2018/09/home-slide_03.jpg" alt="Stone countertop project" loading="lazy"></div>
+        <div class="tx"><h3>Bathroom Remodeling</h3><p>Vanity tops, sinks and surrounds in natural and engineered stone that stand up to daily use.</p><span class="go"><i>→</i>Bathroom remodeling</span></div>
+      </a>
+      <a class="scard rv" href="#contact">
+        <div class="im"><img src="https://a1granite.com/wp-content/uploads/2018/09/home-slide_04.jpg" alt="Custom stone work" loading="lazy"></div>
+        <div class="tx"><h3>Custom Stone Pieces</h3><p>Furniture pieces, display units and table tops — fabricated to a high standard for homes and commercial spaces.</p><span class="go"><i>→</i>Ask about custom work</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Why A1</div><h2 class="h2">Luxury stone, <em>honest budgets.</em></h2></div>
+    <div class="wgrid">
+      <div class="wcard rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>We'll work to your budget</h3><p>We carry some of the most luxurious and exclusive stones anywhere — plus an impressive selection of moderately priced products. Just ask and we'll point you in the right direction.</p></div>
+      <div class="wcard rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Finding what you need</h3><p>See our range at the showroom. To check availability and prices, call, email or ask in person — we answer most requests on the same business day.</p></div>
+      <div class="wcard rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Visit our showroom</h3><p>Browse slabs in person at Calgary, Edmonton, Red Deer or Saskatoon. Contact us for prices and availability.</p></div>
+    </div>
+    <div class="steps" id="steps">
+      <div class="step"><small>01</small><h4>Choose your stone</h4><p>Browse online or visit a showroom to pick your slab.</p></div>
+      <div class="step"><small>02</small><h4>Measure &amp; plan</h4><p>We work out the layout, edges and cut-outs with you.</p></div>
+      <div class="step"><small>03</small><h4>Custom fabrication</h4><p>Your countertop is cut and finished to your exact design.</p></div>
+      <div class="step"><small>04</small><h4>Install &amp; enjoy</h4><p>Your new countertop is installed, ready for everyday life.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="revs" id="reviews">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="kick">Our Customer Reviews</div><h2 class="h2">Kitchens people <em>love to show off.</em></h2></div>
+      <a class="gscore" href="https://maps.google.com/?cid=4033521541335768632" target="_blank" rel="noopener"><b>4.4</b><div><div class="st">★★★★★</div><small>Based on 77 Google reviews</small></div></a>
+    </div>
+    <div class="rtrack" id="rtrack"></div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locs" id="locations">
+  <div class="wrap">
+    <div class="rv"><div class="kick">Showrooms</div><h2 class="h2">Four showrooms.<br><em>One standard.</em></h2></div>
+    <div class="lgrid" id="lgrid"></div>
+    <div class="areas rv" id="areas"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cbox rv">
+      <div>
+        <div class="kick" style="color:#fff">Free quote</div>
+        <h2 class="h2">Let's cut your<br>countertop.</h2>
+        <p class="lead">Tell us about your project and the stones you like. We answer most requests on the same business day.</p>
+        <div class="big">
+          <a href="tel:+14032649990">☎ (403) 264-9990</a>
+          <a href="mailto:info@a1granite.com">✉ info@a1granite.com</a>
+        </div>
+      </div>
+      <form class="q" id="qform">
+        <label>Name<input name="name" required placeholder="Your name"></label>
+        <label>Phone<input name="phone" type="tel" placeholder="(403) 000-0000"></label>
+        <label>Nearest showroom<select name="city"><option>Calgary</option><option>Edmonton</option><option>Red Deer</option><option>Saskatoon</option></select></label>
+        <label>Project<select name="proj"><option>Kitchen countertop</option><option>Kitchen island</option><option>Bathroom vanity</option><option>Custom piece / table top</option><option>Commercial</option></select></label>
+        <label class="full">Stones you like<div class="stones" id="qStones"></div></label>
+        <label class="full">Message<textarea name="msg" rows="3" placeholder="Approx. size, timeline, anything else…"></textarea></label>
+        <button class="pill dark" type="submit">Send request by email →</button>
+        <div class="fine">Opens your email app with the details filled in, addressed to info@a1granite.com.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="flogo" href="#top"><img src="https://a1granite.com/wp-content/uploads/2016/07/a1-granite-marble-logo-001.png" alt="A1 Granite &amp; Marble Ltd."></a>
+        <p>Providing the best quality granite, marble, quartz and quartzite products in Calgary and area for over a decade.</p></div>
+      <div><h5>Countertops</h5><ul>
+        <li><a href="https://a1granite.com/product-category/granite-calgary/" target="_blank" rel="noopener">Granite</a></li>
+        <li><a href="https://a1granite.com/product-category/marble-calgary/" target="_blank" rel="noopener">Marble</a></li>
+        <li><a href="https://a1granite.com/product-category/quartz-calgary/" target="_blank" rel="noopener">Quartz</a></li>
+        <li><a href="https://a1granite.com/product-category/quartzite-calgary/" target="_blank" rel="noopener">Quartzite</a></li></ul></div>
+      <div><h5>Company</h5><ul>
+        <li><a href="https://a1granite.com/about/" target="_blank" rel="noopener">About</a></li>
+        <li><a href="https://a1granite.com/why-choose-us/" target="_blank" rel="noopener">Why Choose Us</a></li>
+        <li><a href="https://a1granite.com/gallery/" target="_blank" rel="noopener">Gallery</a></li>
+        <li><a href="https://a1granite.com/faqs/" target="_blank" rel="noopener">FAQs</a></li>
+        <li><a href="https://a1granite.com/blog/" target="_blank" rel="noopener">Blog</a></li></ul></div>
+      <div><h5>Contact</h5><ul>
+        <li><a href="tel:+14032649990">Calgary (403) 264-9990</a></li>
+        <li><a href="tel:+13688872261">Edmonton (368) 887-2261</a></li>
+        <li><a href="tel:+14039863448">Red Deer (403) 986-3448</a></li>
+        <li><a href="tel:+13063829990">Saskatoon (306) 382-9990</a></li>
+        <li>Fax (403) 264-9997</li>
+        <li><a href="mailto:info@a1granite.com">info@a1granite.com</a></li></ul></div>
+    </div>
+    <div class="base"><span>© <span id="yr"></span> A1 Granite &amp; Marble Ltd. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<!-- menu -->
+<div class="menu" id="menu">
+  <button class="mclose" id="menuClose" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <nav>
+    <a href="#top">Home<small>3D slab orbit</small></a>
+    <a href="#stones">Countertops<small>Granite · Marble · Quartz · Quartzite</small></a>
+    <a href="#visualizer">Visualizer<small>Try a stone in 3D</small></a>
+    <a href="#services">Services<small>Kitchens · Bathrooms</small></a>
+    <a href="#reviews">Reviews</a>
+    <a href="#locations">Showrooms</a>
+    <a href="#contact">Get a Quote</a>
+  </nav>
+  <div class="mfoot" id="mfoot"></div>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const U='https://a1granite.com/wp-content/uploads/';
+
+/* ================= DATA (from a1granite.com) ================= */
+const CATS={
+  granite:{label:'Granite',url:'https://a1granite.com/product-category/granite-calgary/',desc:'A wide selection of granite from all over the world, in grades from Standard to Super Exotic. A natural product that changes in colour and pattern with each order — every piece is unique.'},
+  marble:{label:'Marble',url:'https://a1granite.com/product-category/marble-calgary/',desc:'An extensive, diverse selection of marble from around the world — the natural stone used for centuries in architecture and some of the world’s most famous sculptures.'},
+  quartz:{label:'Quartz',url:'https://a1granite.com/product-category/quartz-calgary/',desc:'Engineered surfaces made with 93% natural quartz and 7% polymers — very scratch resistant and maintenance free.'},
+  quartzite:{label:'Quartzite',url:'https://a1granite.com/product-category/quartzite-calgary/',desc:'Hard quartzite is the most durable, with durability similar to granite: it won’t scratch or stain and is not sensitive to acid.'}
+};
+const RAW={
+  granite:'2018/10/Absolute-Black 2018/10/Alaska-White 2018/10/Arabescato-Brazilian 2018/10/Colonial-White 2018/10/Corteccia 2018/10/Cosmus 2018/10/Delicatus-White 2018/10/Donatello 2018/10/Grigio-Marea 2018/10/London-Smoke 2018/10/Moon-White 2018/10/Oreo-White 2018/10/Oskuro-Mist 2018/10/Rocky-Mountain 2018/10/Titanium 2018/10/Venetian-Gold 2018/10/Vintage 2018/10/Viscount-White 2018/10/sapphire-blue-granite 2018/10/Blanco-Polaire 2018/10/Black-Galaxy 2018/10/Bianco-Antico-Vein-Cut 2018/10/Bianco-Antico-Cross-Cut 2018/10/Antique-Brown 2016/06/Amarone 2016/06/Angola-Black',
+  marble:'2018/10/Super-White-Extra 2018/10/Super-White 2018/10/Pietra-Grey 2018/10/Fantasy-Brown 2018/10/Bianco-Statuario 2018/10/Kenya-black-1 2018/10/Grigio-Cenere-1 2018/10/giallo-marfil-1 2018/10/Everest-White-1 2018/10/crema-marfil-1 2018/10/brown-emperador-1 2018/10/Bianco-Carrara-1 2018/10/bardiglio-imperial-1 2018/10/Abarescato-corchia-1',
+  quartz:'2018/10/Buttermilk 2018/10/Blizzard 2018/10/Bianco-Drift 2018/10/White-Dunes 2018/10/St-Augustine 2018/10/Atlantic-Salt 2018/10/Aspen 2018/10/Arctic 2018/10/Almond-Rocca 2018/10/Bel-Air',
+  quartzite:'2018/10/Aria 2018/10/Austral-Dream 2018/10/Azul-Macaubus 2018/10/Calacatta-Quartzite 2018/10/Cappuccino 2018/10/Cielo 2018/10/Fantasy-Brown-1 2018/10/Cappuccino-VC 2018/10/Fantasy-White 2018/10/Fusion-wow 2018/10/Fusion 2018/10/Iron-Red 2018/10/Marron-Bois 2018/10/Niaca-Leather 2018/10/Night-Train-Leather 2018/10/Nuvalato 2018/10/Nuvalato-extra 2018/10/Perla 2018/10/Rainforest-Leather 2018/10/Renaissance 2018/10/Renoir 2018/10/Sequoia-Brown 2018/10/Super-White-1 2018/10/Taj-Mahal 2018/10/White-Macaubus'
+};
+const FIX={'sapphire-blue-granite':'Sapphire Blue','Abarescato-corchia-1':'Arabescato Corchia','Fusion-wow':'Fusion Wow','Cappuccino-VC':'Cappuccino VC','St-Augustine':'St. Augustine','Bel-Air':'Bel-Air'};
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+const STONES=[];
+for(const [cat,str] of Object.entries(RAW)) for(const p of str.split(' ')){
+  const slug=p.split('/').pop();
+  STONES.push({id:cat+':'+slug,slug,cat,name:FIX[slug]||slug.replace(/-1$/,'').split('-').map(cap).join(' '),full:U+p+'.jpg',thumb:U+p+'-480x320.jpg'});
+}
+const sid=(cat,slug)=>STONES.find(s=>s.id===cat+':'+slug);
+const RING=[
+  ['quartzite','Taj-Mahal','#d9d0c1','Soft & veined','Warm cream with flowing taupe veins — hard quartzite with granite-like durability, a natural fit for busy family kitchens.'],
+  ['granite','Absolute-Black','#1b1b1c','Deep & uniform','A rich, consistent black granite. Striking against white or wood cabinets, and a timeless modern look.'],
+  ['marble','Bianco-Carrara-1','#e7e6e3','Classic white','Soft grey veining on a white ground — the classic marble look for kitchens and bathrooms.'],
+  ['quartzite','Azul-Macaubus','#7fa2b8','Rare blue','Ocean-blue quartzite with natural movement. A statement island top people walk over to touch.'],
+  ['quartz','Almond-Rocca','#cdbba3','Warm & calm','Creamy almond tones with a soft pattern — engineered quartz that is scratch resistant and maintenance free.'],
+  ['granite','Black-Galaxy','#121212','Starry black','Black granite flecked with sparkling crystals that catch the light from every angle.'],
+  ['marble','Bianco-Statuario','#ecebe8','Dramatic white','Bright white marble with bold grey veining for a gallery-like finish.'],
+  ['quartz','Atlantic-Salt','#e9e8e4','Clean & bright','Crisp white quartz with a fine, salt-like texture. Easy care and family friendly.'],
+  ['granite','Alaska-White','#d5d3cf','Light & speckled','White and grey granite with dark crystals — natural texture with an airy, light feel.'],
+  ['quartzite','Calacatta-Quartzite','#efede8','Luxe veining','White quartzite with luxurious calacatta-style veins and the hardness of natural quartzite.'],
+  ['marble','Fantasy-Brown','#b9b1a6','Earthy & flowing','Taupe, grey and cream bands that flow across the slab. Each piece is one of a kind.'],
+  ['quartz','Bianco-Drift','#e3e1dc','Soft drift','Gentle grey veining on white quartz — the marble look without the maintenance.']
+];
+const TILTS=[-16,12,-8,15,-13,9,-18,11,-6,17,-12,7];
+const LOCS=[
+  {city:'Calgary',tag:'HQ',addr:'10758 74 St SE<br>Calgary, AB T2C 5N6',tel:'+14032649990',ph:'(403) 264-9990',hours:[[1,5,8,17.5],[6,6,11,15]],htxt:'<b>Mon–Fri</b> 8am–5:30pm<br><b>Sat</b> 11am–3pm',map:'https://goo.gl/maps/qrsqf6jT9gp'},
+  {city:'Edmonton',tag:'NEW',addr:'Unit 109, 16141 142 Street NW<br>Edmonton, AB',tel:'+13688872261',ph:'(368) 887-2261',hours:[[1,5,9,17],[6,6,11,15]],htxt:'<b>Mon–Fri</b> 9am–5pm<br><b>Sat</b> 11am–3pm',map:'https://share.google/P11tDLrLF3AsRlj3U'},
+  {city:'Red Deer',tag:'AB',addr:'4676 61 St Unit 6<br>Red Deer, AB T4N 2R2',tel:'+14039863448',ph:'(403) 986-3448',hours:[[1,5,9,17],[6,6,11,15]],htxt:'<b>Mon–Fri</b> 9am–5pm<br><b>Sat</b> 11am–3pm',map:'https://goo.gl/maps/RNUYXviFGhcQU8gT8'},
+  {city:'Saskatoon',tag:'SK',addr:'116-103 Marquis Ct<br>Saskatoon, SK',tel:'+13063829990',ph:'(306) 382-9990',hours:[[1,5,9,17],[6,6,11,15]],htxt:'<b>Mon–Fri</b> 9am–5pm<br><b>Sat</b> 11am–3pm',map:'https://goo.gl/maps/H4aefBrmzD8it9wN9'}
+];
+const AREAS={Calgary:['Calgary','Airdrie','Okotoks','Cochrane'],Edmonton:['Edmonton','St. Albert','Sherwood Park','Spruce Grove'],Saskatoon:['Saskatoon','Warman','Martensville'],'Red Deer':['Red Deer','Sylvan Lake','Lacombe']};
+const REVIEWS=[
+  ['Laurie R.','Excellent, fast service! They just installed our new countertop and we love it! Would highly recommend. Very reasonable…'],
+  ['Shalini R.','We did a lot of research and got a ton of quotes. No one beat A1. The price was comparable to other places but the…'],
+  ['Jody H.','Elysha at the Red Deer location was excellent to work with. My bathroom countertop and sinks look beautiful!'],
+  ['Larry F.','We are very happy with our quartz countertop. We would like to send a special thank you to Jennifer for all her hard…'],
+  ['Yuliya L.','Sonya and the team at A-1 Granite were great and excellent to deal with. I am very satisfied with the product and the…']
+];
+
+/* ================= SHARED UI ================= */
+const toastEl=$('#toast'); let toastT;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2200)}
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#yr').textContent=new Date().getFullYear();
+
+/* samples (shortlist) */
+let samples=[];
+try{samples=JSON.parse(localStorage.getItem('a1-samples')||'[]').filter(id=>STONES.some(s=>s.id===id))}catch(e){}
+const countEl=$('#count');
+function saveSamples(){try{localStorage.setItem('a1-samples',JSON.stringify(samples))}catch(e){} renderSamples()}
+function renderSamples(){
+  countEl.textContent=samples.length;
+  const dd=$('#shelfDD');
+  dd.innerHTML=`<h4>My samples <span style="color:var(--mute);font-weight:500">${samples.length} saved</span></h4>`+
+   (samples.length?`<div class="grid">${samples.map(id=>{const s=STONES.find(x=>x.id===id);return `<div class="sm" data-id="${s.id}" title="${esc(s.name)}"><img src="${s.thumb}" alt="" loading="lazy"><span>${esc(s.name)}</span></div>`}).join('')}</div><a class="pill orange" href="#contact" id="ddQuote">Request a quote →</a>`
+   :`<p class="none">No samples yet. Open a slab and tap <b>Add to samples</b> to build your shortlist.</p>`);
+  const qs=$('#qStones');
+  qs.innerHTML=samples.length?samples.map(id=>{const s=STONES.find(x=>x.id===id);return `<span>${esc(s.name)}<button type="button" data-rm="${id}" aria-label="Remove">×</button></span>`}).join(''):'<em>Add stones from the slabs or visualizer — or just describe what you like below.</em>';
+  syncAddButtons();
+}
+function bump(){countEl.classList.add('bump');setTimeout(()=>countEl.classList.remove('bump'),380)}
+function addSample(st,fromEl){
+  if(samples.includes(st.id)){toast(st.name+' is already in your samples');return}
+  samples.push(st.id);
+  const r=fromEl?fromEl.getBoundingClientRect():null, tr=countEl.getBoundingClientRect();
+  if(r){
+    const f=document.createElement('div');f.className='flyer';f.style.backgroundImage=`url(${st.thumb})`;
+    const w=Math.min(r.width,260),h=w*.6;Object.assign(f.style,{width:w+'px',height:h+'px',left:(r.left+r.width/2-w/2)+'px',top:(r.top+r.height/2-h/2)+'px'});
+    document.body.appendChild(f);
+    const dx=tr.left+tr.width/2-(r.left+r.width/2), dy=tr.top+tr.height/2-(r.top+r.height/2);
+    f.animate([{transform:'translate(0,0) rotate(0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-140}px) rotate(200deg) scale(.5)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(400deg) scale(.08)`,opacity:.6}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{f.remove();bump()};
+  }else bump();
+  saveSamples();toast('Added '+st.name+' to your samples');
+}
+function syncAddButtons(){
+  const fb=$('#fpAdd'); if(fb&&focusI>=0){const on=samples.includes(books[focusI].st.id);fb.classList.toggle('added',on);fb.textContent=on?'In your samples ✓':'Add to samples'}
+  const vb=$('#vAdd'); if(vb&&vis.st){const on=samples.includes(vis.st.id);vb.classList.toggle('added',on);vb.textContent=on?'In your samples ✓':'Add to samples'}
+}
+$('#shelfBtn').addEventListener('click',e=>{e.stopPropagation();$('#shelfDD').classList.toggle('show')});
+$('#shelfDD').addEventListener('click',e=>{
+  const sm=e.target.closest('.sm'); if(sm){$('#shelfDD').classList.remove('show');showStone(STONES.find(s=>s.id===sm.dataset.id));}
+  if(e.target.closest('#ddQuote'))$('#shelfDD').classList.remove('show');
+});
+$('#qStones').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){samples=samples.filter(i=>i!==b.dataset.rm);saveSamples()}});
+document.addEventListener('click',e=>{if(!e.target.closest('#shelfDD,#shelfBtn'))$('#shelfDD').classList.remove('show')});
+
+/* header + menu */
+const hdr=$('#hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>innerHeight*.75);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const menu=$('#menu');
+$('#menuBtn').onclick=()=>menu.classList.add('open');
+$('#menuClose').onclick=()=>menu.classList.remove('open');
+menu.addEventListener('click',e=>{if(e.target.closest('nav a'))menu.classList.remove('open')});
+$('#mfoot').innerHTML=LOCS.map(l=>`<div><b>${l.city}</b><a href="tel:${l.tel}">${l.ph}</a></div>`).join('');
+
+/* ================= HERO: 3D SLAB ORBIT ================= */
+const hero=$('#top'), stage=$('#stage'), tip=$('#tip');
+let W=innerWidth,H=hero.clientHeight,BW=200,BH=120,D=15,mobile=false;
+const KEYS=['x','y','z','rx','ry','rz','s','o'];
+const K={x:120,y:120,z:140,rx:160,ry:160,rz:120,s:170,o:90};
+const C={x:17,y:17,z:20,rx:18,ry:18,rz:15,s:21,o:19};
+const books=RING.map(([cat,slug,tone,mood,note],i)=>{
+  const st=sid(cat,slug);
+  const el=document.createElement('div');el.className='slab';el.dataset.i=i;
+  el.innerHTML=`<div class="s3d"><div class="f front"><img alt="${esc(st.name)}" draggable="false"><span class="tag"></span></div><div class="f back"><div class="stk"></div></div><div class="f e r"></div><div class="f e l"></div><div class="f e t"></div><div class="f e b"></div></div>`;
+  const sh=document.createElement('div');sh.className='shadow';
+  stage.appendChild(sh);stage.appendChild(el);
+  const p={x:0,y:0,z:0,rx:0,ry:0,rz:0,s:.15,o:0}, v={};KEYS.forEach(k=>v[k]=0);
+  const b={i,el,sh,st,tone,mood,note,p,v,tg:{...p},tilt:TILTS[i],seed:Math.sin(i*91.7)*.5+.5,order:i,active:true,flip:0};
+  setStone(b,st,tone,mood,note);
+  return b;
+});
+function setStone(b,st,tone,mood,note){
+  b.st=st;b.tone=tone||'#cfcac2';b.mood=mood||CATS[st.cat].label;b.note=note||CATS[st.cat].desc;
+  b.el.style.setProperty('--tone',b.tone);b.el.style.setProperty('--img',`url(${st.full})`);
+  b.el.querySelector('.front img').src=st.full;
+  b.el.querySelector('.tag').textContent=st.name;
+  b.el.querySelector('.stk').innerHTML=`A1 · ${esc(st.name)}<small>${CATS[st.cat].label}</small>`;
+}
+
+let mode='orbit', focusI=-1, hoverI=-1, drag=null, spin=null;
+let phase=0, phaseV=0, mx=.5, my=.5, pmx=-9999, pmy=-9999, t=0, introT=0, heroVis=true;
+let filterCat=null, query='';
+const ring={pts:[],len:[],total:1};
+
+function layout(){
+  W=innerWidth;H=hero.clientHeight;mobile=W<760;
+  BW=mobile?Math.min(W*.34,150):clamp(W*.13,150,250);
+  BH=BW*.6;D=BW*.075;
+  const r=document.documentElement.style;r.setProperty('--bw',BW+'px');r.setProperty('--bh',BH+'px');r.setProperty('--d',D+'px');
+  // superellipse ring (exponent .5 per axis), sampled & arc-length parameterised
+  const rx=(mobile?.5:.42)*W, ry=(mobile?.4:.37)*H, cx=W/2, cy=(mobile?.56:.55)*H, N=720;
+  ring.pts=[];ring.len=[0];
+  for(let k=0;k<=N;k++){const a=k/N*Math.PI*2-Math.PI/2,c=Math.cos(a),s=Math.sin(a);
+    ring.pts.push([cx+rx*Math.sign(c)*Math.pow(Math.abs(c),.5),cy+ry*Math.sign(s)*Math.pow(Math.abs(s),.5)]);
+    if(k)ring.len.push(ring.len[k-1]+Math.hypot(ring.pts[k][0]-ring.pts[k-1][0],ring.pts[k][1]-ring.pts[k-1][1]));}
+  ring.total=ring.len[N];ring.cx=cx;ring.cy=cy;ring.rx=rx;ring.ry=ry;
+}
+function ringAt(u){
+  u=((u%1)+1)%1;const L=u*ring.total;let lo=0,hi=ring.len.length-1;
+  while(hi-lo>1){const m=(lo+hi)>>1;if(ring.len[m]<L)lo=m;else hi=m}
+  const f=(L-ring.len[lo])/((ring.len[hi]-ring.len[lo])||1),a=ring.pts[lo],b=ring.pts[hi];
+  return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+}
+
+function matches(b){
+  if(filterCat&&b.st.cat!==filterCat)return false;
+  if(query){const q=norm(query);return norm(b.st.name).includes(q)||norm(CATS[b.st.cat].label).includes(q)}
+  return true;
+}
+function applyFilter(){
+  let act=books.filter(matches);
+  if(!act.length&&query&&!filterCat)act=books; // nothing in the ring matches: keep the ring, results list shows the catalogue
+  books.forEach(b=>{const was=b.active;b.active=act.includes(b);if(was!==b.active){b.v.rz+=(Math.random()-.5)*300;b.v.y+=b.active?-200:300}});
+}
+
+function targets(){
+  const act=books.filter(b=>b.active).sort((a,b)=>a.order-b.order), n=act.length;
+  const cols=mobile?3:6, gap=mobile?10:18;
+  const gs=Math.min(mobile?.95:.9,(W*.92-(cols-1)*gap)/cols/BW,(H*.44-gap*2)/Math.ceil(n/cols||1)/BH);
+  const fs=mobile?Math.min(W*.8/BW,H*.3/BH):Math.min(2.4,W*.4/BW,H*.48/BH);
+  for(const b of books){
+    const tg=b.tg, i=b.i, depth=.6+b.seed*.8;
+    if(t<.25+i*.07){Object.assign(tg,{x:W/2,y:H*.52,z:0,rx:0,ry:0,rz:b.tilt,s:.15,o:0});continue}
+    if(focusI>=0){
+      if(i===focusI){
+        const cx=mobile?W/2:Math.max(BW*fs/2+30,.53*W-BW*fs/2-30), cy=mobile?H*.33:H*.5;
+        Object.assign(tg,{x:cx+(mx-.5)*-14,y:cy+(my-.5)*-10,z:120,rx:8+(my-.5)*-10,ry:-14+(mx-.5)*18+b.flip*180,rz:0,s:fs,o:1});
+      }else{
+        const a=Math.atan2(b.p.y-H/2,b.p.x-W/2);
+        Object.assign(tg,{x:b.p.x+Math.cos(a)*W*.62*.08,y:b.p.y+Math.sin(a)*H*.62*.08,z:-200,rx:0,ry:0,rz:b.tilt*1.5,s:.7,o:0});
+        // keep pushing outward until offscreen
+        if(Math.hypot(b.p.x-W/2,b.p.y-H/2)>Math.max(W,H)*.9){tg.x=b.p.x;tg.y=b.p.y}
+      }
+      continue;
+    }
+    if(!b.active){Object.assign(tg,{x:b.p.x*.9+W*.05,y:H+BH*1.6,z:0,rx:40,ry:0,rz:b.tilt+60,s:.8,o:0});continue}
+    const k=act.indexOf(b);
+    if(mode==='grid'){
+      const rows=Math.ceil(n/cols),r=Math.floor(k/cols),c=k%cols,inRow=Math.min(cols,n-r*cols);
+      const cw=BW*gs+gap,ch=BH*gs+gap*1.4;
+      const x=W/2+(c-(inRow-1)/2)*cw, y=H*(mobile?.66:.67)+(r-(rows-1)/2)*ch;
+      Object.assign(tg,{x:x+(mx-.5)*-10*depth,y:y+(my-.5)*-8*depth,z:0,rx:(my-.5)*-10,ry:(mx-.5)*14,rz:b.tilt*.12,s:gs,o:1});
+    }else{
+      const u=phase/(Math.PI*2)+k/n;let [x,y]=ringAt(u);
+      let s=1,z=(y-ring.cy)/ring.ry*40,rz=b.tilt+Math.sin(t*.6+i)*3;
+      // top clearance: slabs passing the top centre shrink and tuck back to keep the logo/search clear
+      const tc=clamp(1-Math.abs(x-W/2)/(W*.2),0,1)*clamp((ring.cy-y)/ring.ry,0,1);
+      if(tc>0){s-=.25*tc;y-=(H*.04+BH*.15)*tc;z-=60*tc}
+      x+=(mx-.5)*-38*depth;y+=(my-.5)*-26*depth+Math.sin(t*.7+i*1.7)*5;
+      let rx=(my-.5)*-16,ry=(mx-.5)*22;
+      // cursor repel
+      const dx=x-pmx,dy=y-pmy,dd=Math.hypot(dx,dy),R=BW*1.25;
+      if(dd<R&&i!==hoverI){const f=(1-dd/R)*BW*.35;x+=dx/(dd||1)*f;y+=dy/(dd||1)*f}
+      if(i===hoverI){z+=70;s*=1.07;rz*=.45;rx-=6}
+      Object.assign(tg,{x,y,z,rx,ry,rz,s,o:1});
+    }
+  }
+}
+function render(){
+  for(const b of books){const p=b.p,el=b.el;
+    el.style.transform=`translate3d(${(p.x-BW/2).toFixed(2)}px,${(p.y-BH/2).toFixed(2)}px,${p.z.toFixed(2)}px) rotateZ(${p.rz.toFixed(2)}deg) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) scale(${p.s.toFixed(4)})`;
+    const o=clamp(p.o,0,1);el.style.opacity=o;el.style.visibility=o<.01?'hidden':'visible';
+    el.style.zIndex=Math.round(3000+p.z*4+p.y*.02);
+    el.style.setProperty('--gx',(p.ry*2.2-p.rx*1.2+(p.x/W-.5)*30).toFixed(1)+'%');
+    const lift=Math.max(0,p.z);
+    b.sh.style.transform=`translate3d(${(p.x-BW/2).toFixed(1)}px,${(p.y+BH*.42*p.s+lift*.22).toFixed(1)}px,0) scale(${(p.s*(1+lift/400)).toFixed(3)},${(p.s*.8).toFixed(3)})`;
+    b.sh.style.opacity=clamp(o*(.62-lift/380),0,.62).toFixed(3);
+  }
+}
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.033,(now-last)/1000);last=now;
+  if(!heroVis&&focusI<0)return;
+  t+=dt;
+  if(focusI<0&&!spin){phase+=.035*dt+phaseV;phaseV*=.93}
+  targets();
+  for(let s=0;s<4;s++){const h=dt/4;
+    for(const b of books){const p=b.p,v=b.v,tg=b.tg,dragged=drag&&drag.b===b&&drag.moved;
+      for(const k of KEYS){
+        if(dragged&&(k==='x'||k==='y'))continue;
+        const a=K[k]*(tg[k]-p[k])-C[k]*v[k];v[k]+=a*h;p[k]+=v[k]*h;
+      }}}
+  if(drag&&drag.moved){const b=drag.b;b.tg.z=110;b.tg.s=1.1;b.tg.rz=b.tilt+drag.vx*2.2;b.tg.ry=drag.vx*3;b.tg.rx=-drag.vy*3;b.tg.o=1}
+  render();
+}
+
+/* pointer */
+const heroXY=e=>{const r=hero.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+addEventListener('pointermove',e=>{
+  mx=e.clientX/innerWidth;my=e.clientY/innerHeight;
+  const [x,y]=heroXY(e);pmx=x;pmy=y;
+  if(drag){
+    const dx=x-drag.lx,dy=y-drag.ly;drag.lx=x;drag.ly=y;
+    drag.vx=drag.vx*.5+dx*.5;drag.vy=drag.vy*.5+dy*.5;
+    if(!drag.moved&&Math.hypot(x-drag.sx,y-drag.sy)>6){drag.moved=true;hideTip()}
+    if(drag.moved){drag.b.p.x=x-drag.ox;drag.b.p.y=y-drag.oy;drag.b.v.x=drag.b.v.y=0}
+  }else if(spin){const dx=x-spin.lx;spin.lx=x;phase-=dx*.0028;phaseV=-dx*.0012}
+  if(hoverI>=0&&!drag){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'}
+},{passive:true});
+hero.addEventListener('pointerleave',()=>{pmx=pmy=-9999});
+stage.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.slab');const [x,y]=heroXY(e);
+  if(el&&(focusI<0||+el.dataset.i===focusI)){
+    const b=books[+el.dataset.i];
+    if(focusI>=0){drag={b,sx:x,sy:y,lx:x,ly:y,vx:0,vy:0,moved:false,ox:0,oy:0,focusClick:true};return}
+    drag={b,sx:x,sy:y,lx:x,ly:y,vx:0,vy:0,moved:false,ox:x-b.p.x,oy:y-b.p.y};
+    stage.setPointerCapture(e.pointerId);
+  }else if(focusI>=0){closeFocus()}
+  else if(mode==='orbit'){spin={lx:x};stage.setPointerCapture(e.pointerId)}
+});
+const endPointer=()=>{
+  if(drag){const b=drag.b,wasMoved=drag.moved;
+    if(drag.focusClick){drag=null;return}
+    if(drag.moved){b.v.x=drag.vx*60;b.v.y=drag.vy*60;b.v.rz+=drag.vx*20;toast(['Nice throw.','It always comes back.','Gravity: optional.','Solid stone, light as air.'][Math.random()*4|0])}
+    drag=null;
+    if(!wasMoved)openFocus(b.i);
+  }
+  spin=null;
+};
+stage.addEventListener('pointerup',endPointer);stage.addEventListener('pointercancel',endPointer);
+stage.addEventListener('pointerover',e=>{const el=e.target.closest('.slab');if(!el||drag||focusI>=0)return;const i=+el.dataset.i;if(i===hoverI)return;
+  if(hoverI>=0)books[hoverI].el.classList.remove('hov');hoverI=i;el.classList.add('hov');const b=books[i];
+  tip.innerHTML=`<b>${esc(b.st.name)}</b><span>${CATS[b.st.cat].label}</span>`;tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px';tip.classList.add('show');
+  if(mode==='orbit')b.v.rz+=60;});
+stage.addEventListener('pointerout',e=>{const el=e.target.closest('.slab');if(!el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;hideTip()});
+function hideTip(){if(hoverI>=0)books[hoverI].el.classList.remove('hov');hoverI=-1;tip.classList.remove('show')}
+hero.addEventListener('wheel',e=>{if(focusI<0&&mode==='orbit')phaseV+=clamp(e.deltaY,-120,120)*.00009},{passive:true});
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting},{threshold:0}).observe(hero);
+
+/* layout modes */
+const seg=$('#seg'),knob=seg.querySelector('.knob');
+function setKnob(){const on=seg.querySelector('.on');knob.style.width=on.offsetWidth+'px';knob.style.transform=`translateX(${on.offsetLeft-4}px)`}
+function setMode(m){
+  if(m===mode)return;mode=m;hero.classList.toggle('grid',m==='grid');
+  seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));setKnob();
+  $('#ctaLbl').textContent=m==='grid'?'Back to Orbit':'Explore the Slabs';
+  books.forEach(b=>{b.v.rz+=(Math.random()-.5)*520;b.v.z+=260+Math.random()*200;b.v.s+=.6});
+}
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){closeFocus();setMode(b.dataset.m)}});
+$('#ctaGrid').onclick=()=>setMode(mode==='grid'?'orbit':'grid');
+
+/* chips */
+const chips=$('#chips');
+chips.innerHTML=Object.entries(CATS).map(([k,c])=>{const s=STONES.find(x=>x.cat===k&&RING.some(r=>r[0]===k&&r[1]===x.slug));return `<button data-c="${k}"><span class="dot" style="background-image:url(${s.thumb})"></span>${c.label}<sup>${RING.filter(r=>r[0]===k).length}</sup></button>`}).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;filterCat=filterCat===c?null:c;
+  chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c===filterCat));applyFilter();
+  if(filterCat)toast(`Showing ${CATS[c].label} · ${STONES.filter(s=>s.cat===c).length} in the full range`)});
+
+/* mini slab in headline */
+const mini=$('#mini'),mi=mini.querySelector('.mi'),mfa=mini.querySelector('.mf.a'),mfb=mini.querySelector('.mf.b');
+let miniIdx=0,miniRot=0;mfa.style.backgroundImage=`url(${books[0].st.thumb})`;
+setInterval(()=>{miniIdx=(miniIdx+1)%books.length;miniRot+=180;const face=(miniRot/180)%2?mfb:mfa;face.style.backgroundImage=`url(${books[miniIdx].st.thumb})`;mi.style.setProperty('--mr',miniRot+'deg')},2600);
+mini.addEventListener('click',()=>{
+  const ord=books.map(b=>b.order).sort(()=>Math.random()-.5);books.forEach((b,i)=>{b.order=ord[i];b.tilt=(Math.random()*2-1)*18;b.v.rz+=(Math.random()-.5)*700;b.v.z+=400;b.v.y-=300*Math.random()});
+  phaseV+=.04;toast('Slabs shuffled');
+});
+
+/* focus */
+function openFocus(i){
+  if(drag)return;hideTip();
+  if(focusI>=0&&focusI!==i)books[focusI].flip=0;
+  focusI=i;const b=books[i];b.flip=0;
+  document.body.classList.add('focus');document.documentElement.style.overflow='hidden';
+  $('#fpCat').textContent=`${CATS[b.st.cat].label} · ${b.mood}`;
+  $('#fpTitle').textContent=b.st.name;
+  $('#fpBy').innerHTML=`Available from <b style="color:var(--ink)">A1 Granite &amp; Marble</b>`;
+  $('#fpMat').textContent=CATS[b.st.cat].label;
+  $('#fpNote').textContent=b.note;
+  const act=books.filter(x=>x.active).sort((a,c)=>a.order-c.order);
+  $('#fIdx').textContent=`${act.indexOf(b)+1} / ${act.length}`;
+  b.v.ry+=500;b.v.z+=300;
+  books.forEach(o=>{if(o!==b){o.v.z-=200}});
+  syncAddButtons();
+}
+function closeFocus(){if(focusI<0)return;books[focusI].flip=0;books[focusI].v.rz+=200;focusI=-1;document.body.classList.remove('focus');document.documentElement.style.overflow=''}
+function stepFocus(d){if(focusI<0)return;const act=books.filter(x=>x.active).sort((a,c)=>a.order-c.order);const k=act.indexOf(books[focusI]);openFocus(act[(k+d+act.length)%act.length].i)}
+$('#fClose').onclick=closeFocus;$('#fPrev').onclick=()=>stepFocus(-1);$('#fNext').onclick=()=>stepFocus(1);
+$('#fpAdd').onclick=e=>{const b=books[focusI];if(samples.includes(b.st.id)){samples=samples.filter(x=>x!==b.st.id);saveSamples();toast('Removed from samples')}else addSample(b.st,b.el.querySelector('.front'))};
+$('#fpFlip').onclick=()=>{const b=books[focusI];b.flip=b.flip?0:1;b.v.z+=200};
+$('#fpTry').onclick=()=>{const st=books[focusI].st;closeFocus();setVis(st);setTimeout(()=>$('#visualizer').scrollIntoView({behavior:'smooth'}),60)};
+
+/* open any stone (from search / samples) */
+function showStone(st){
+  let b=books.find(x=>x.st.id===st.id);
+  if(!b){ // bring it into the ring, replacing a slab of the same family
+    const same=books.filter(x=>x.st.cat===st.cat);b=same[(Math.random()*same.length)|0];
+    setStone(b,st);b.v.rz+=600;b.v.z+=300;
+  }
+  if(filterCat&&filterCat!==st.cat){filterCat=null;chips.querySelectorAll('button').forEach(x=>x.classList.remove('on'))}
+  applyFilter();if(!b.active){b.active=true}
+  const go=()=>openFocus(b.i);
+  if(scrollY>10){scrollTo({top:0,behavior:'smooth'});setTimeout(go,650)}else go();
+}
+
+/* keyboard */
+addEventListener('keydown',e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='/'&&!typing){e.preventDefault();if(scrollY>innerHeight*.75&&innerWidth<760)scrollTo({top:0});qIn.focus();return}
+  if(e.key==='Escape'){if(menu.classList.contains('open'))menu.classList.remove('open');else if(focusI>=0)closeFocus();else{qIn.blur();res.classList.remove('show')}}
+  if(focusI>=0&&!typing){if(e.key==='ArrowRight')stepFocus(1);if(e.key==='ArrowLeft')stepFocus(-1)}
+});
+
+/* search */
+const qIn=$('#q'),res=$('#results');let sel=0,cur=[];
+function hl(name,q){if(!q)return esc(name);const n=norm(name),i=n.indexOf(norm(q));if(i<0)return esc(name);return esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+q.length))+'</mark>'+esc(name.slice(i+q.length))}
+function runSearch(){
+  query=qIn.value.trim();applyFilter();
+  if(!query){res.classList.remove('show');return}
+  const q=norm(query);
+  cur=STONES.filter(s=>norm(s.name).includes(q)||norm(CATS[s.cat].label).includes(q)).sort((a,b)=>norm(a.name).indexOf(q)-norm(b.name).indexOf(q)).slice(0,30);
+  sel=0;
+  res.innerHTML=cur.length?cur.map((s,i)=>`<div class="res${i===sel?' sel':''}" data-i="${i}" role="option"><img src="${s.thumb}" alt="" loading="lazy"><div><b>${hl(s.name,query)}</b><small>${CATS[s.cat].label}</small></div>${books.some(b=>b.st.id===s.id)?'<span class="in">In orbit</span>':''}</div>`).join('')
+    :`<div class="empty">No stones match “${esc(query)}”. Try granite, white, black…</div>`;
+  res.classList.add('show');
+}
+qIn.addEventListener('input',runSearch);
+qIn.addEventListener('focus',()=>{if(qIn.value.trim())runSearch()});
+qIn.addEventListener('keydown',e=>{
+  if(!res.classList.contains('show')||!cur.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+cur.length)%cur.length;res.querySelectorAll('.res').forEach((r,i)=>r.classList.toggle('sel',i===sel));res.querySelector('.res.sel').scrollIntoView({block:'nearest'})}
+  if(e.key==='Enter'){e.preventDefault();pick(cur[sel])}
+});
+res.addEventListener('mousedown',e=>{const r=e.target.closest('.res');if(r){e.preventDefault();pick(cur[+r.dataset.i])}});
+qIn.addEventListener('blur',()=>setTimeout(()=>res.classList.remove('show'),120));
+function pick(st){res.classList.remove('show');qIn.value='';query='';applyFilter();qIn.blur();showStone(st)}
+
+/* marquee */
+const mq='Granite,Marble,Quartz,Quartzite,Kitchen Countertops,Islands,Bathroom Vanities,Table Tops,Display Units,Custom Fabrication'.split(',').map(x=>`<span>${x}</span>`).join('');
+$('#marq').innerHTML=mq+mq;
+
+/* ================= MATERIAL CARDS ================= */
+const pickImg={granite:'Black-Galaxy',marble:'Bianco-Statuario',quartz:'Bianco-Drift',quartzite:'Azul-Macaubus'};
+$('#mgrid').innerHTML=Object.entries(CATS).map(([k,c],i)=>`<a class="mcard rv" href="${c.url}" target="_blank" rel="noopener">
+  <div class="bgi" style="background-image:url(${sid(k,pickImg[k]).full})"></div><div class="glare"></div>
+  <span class="no">0${i+1}</span><span class="cnt">${STONES.filter(s=>s.cat===k).length} stones</span>
+  <div class="body"><h3>${c.label}</h3><p>${c.desc}</p><span class="go">View ${c.label} products →</span></div></a>`).join('');
+$$('.mcard').forEach(card=>{
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    card.style.setProperty('--ry',((x-.5)*16)+'deg');card.style.setProperty('--rx',((.5-y)*12)+'deg');card.style.setProperty('--gx',x*100+'%');card.style.setProperty('--gy',y*100+'%')});
+  card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
+});
+/* about image parallax tilt */
+const ap=$('#aboutPic');
+ap.addEventListener('pointermove',e=>{const r=ap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ap.querySelector('img').style.transform=`scale(1.1) translate(${x*-16}px,${y*-16}px)`});
+ap.addEventListener('pointerleave',()=>ap.querySelector('img').style.transform='');
+
+/* ================= 3D VISUALIZER ================= */
+const vis={st:null,ry:-30,rx:-22,vry:0,idle:0,cat:'all'};
+const island=$('#island'),iso=$('#iso'),vstage=$('#vstage');
+function box(cls,w,h,d,x,y,z){
+  const el=document.createElement('div');el.className='box '+cls;el.style.transform=`translate3d(${x}px,${y}px,${z}px)`;
+  [['ft',w,h,`translateZ(${d/2}px)`],['bk',w,h,`rotateY(180deg) translateZ(${d/2}px)`],['rt',d,h,`rotateY(90deg) translateZ(${w/2}px)`],['lf',d,h,`rotateY(-90deg) translateZ(${w/2}px)`],['tp',w,d,`rotateX(90deg) translateZ(${h/2}px)`],['bt',w,d,`rotateX(-90deg) translateZ(${h/2}px)`]]
+  .forEach(([n,fw,fh,tr])=>{const f=document.createElement('i');f.className='vf '+n;f.style.cssText=`width:${fw}px;height:${fh}px;margin:${-fh/2}px 0 0 ${-fw/2}px;transform:${tr}`;el.appendChild(f)});
+  island.appendChild(el);return el;
+}
+(function buildIsland(){
+  const L=580,DP=260,T=24,CH=250,WF=T;
+  const floor=document.createElement('div');floor.className='floor';floor.style.transform=`translate3d(0,${T+CH+1}px,0) rotateX(90deg)`;island.appendChild(floor);
+  const cab=box('cab',L-WF-24,CH,DP-60,(-L/2+12+(L/2-WF-12))/2,T+CH/2,30-0);
+  const ft=cab.querySelector('.ft');ft.innerHTML='<div class="doors"><i></i><i></i><i></i><i></i><i class="tall l"></i><i class="tall"></i><i class="tall l"></i><i class="tall"></i></div><div class="kickp"></div>';
+  cab.querySelector('.bk').innerHTML='<div class="kickp"></div>';
+  const top=box('stone',L-WF,T,DP,-WF/2,T/2,0);
+  ['ft','bk','lf'].forEach(n=>top.querySelector('.'+n).classList.add('edge'));
+  const wf=box('stone',WF,T+CH,DP,L/2-WF/2,(T+CH)/2,0);
+  wf.querySelector('.ft').classList.add('edge');
+})();
+function scaleVis(){const w=vstage.clientWidth,h=vstage.clientHeight;vis.sc=Math.min(1.1,w/820,h/560);}
+function renderVis(){island.style.transform=`translateY(${-40*vis.sc}px) scale(${vis.sc}) rotateX(${vis.rx}deg) rotateY(${vis.ry}deg) translateY(-120px)`}
+let vDrag=null;
+vstage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;vDrag={x:e.clientX,y:e.clientY};vstage.setPointerCapture(e.pointerId);vis.idle=0});
+vstage.addEventListener('pointermove',e=>{if(!vDrag)return;const dx=e.clientX-vDrag.x,dy=e.clientY-vDrag.y;vDrag.x=e.clientX;vDrag.y=e.clientY;vis.ry+=dx*.45;vis.vry=dx*.45;vis.rx=clamp(vis.rx-dy*.25,-48,-6)});
+const vEnd=()=>{vDrag=null};vstage.addEventListener('pointerup',vEnd);vstage.addEventListener('pointercancel',vEnd);
+$('#rotL').onclick=()=>{vis.vry-=9;vis.idle=0};$('#rotR').onclick=()=>{vis.vry+=9;vis.idle=0};
+let visOn=false;new IntersectionObserver(es=>{visOn=es[0].isIntersecting},{threshold:0}).observe(vstage);
+let vlast=performance.now(),vt=0;
+(function vloop(now){requestAnimationFrame(vloop);const dt=Math.min(.05,(now-vlast)/1000);vlast=now;if(!visOn)return;vt+=dt;
+  if(!vDrag){vis.ry+=vis.vry;vis.vry*=.92;vis.idle+=dt;if(vis.idle>2.5)vis.ry+=Math.sin(vt*.5)*.12}
+  renderVis()})(vlast);
+function setVis(st){
+  vis.st=st;island.style.setProperty('--stone',`url(${st.full})`);
+  $('#vName').textContent=st.name;$('#vCat').textContent=CATS[st.cat].label;
+  $$('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.id===st.id));
+  const sw=$('#sweep');sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go');
+  syncAddButtons();
+}
+const vtabs=$('#vtabs');
+vtabs.innerHTML=[['all','All']].concat(Object.entries(CATS).map(([k,c])=>[k,c.label])).map(([k,l],i)=>`<button data-c="${k}" class="${i?'':'on'}">${l}</button>`).join('');
+function renderSw(){
+  const list=vis.cat==='all'?STONES:STONES.filter(s=>s.cat===vis.cat);
+  $('#vCount').textContent=list.length+' stones';
+  $('#sw').innerHTML=list.map(s=>`<button data-id="${s.id}" class="${vis.st&&vis.st.id===s.id?'on':''}" title="${esc(s.name)} · ${CATS[s.cat].label}"><img src="${s.thumb}" alt="${esc(s.name)}" loading="lazy"><span>${esc(s.name)}</span></button>`).join('');
+}
+vtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vis.cat=b.dataset.c;vtabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderSw()});
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setVis(STONES.find(s=>s.id===b.dataset.id));vis.vry+=4;vis.idle=0}});
+const EDGES=[['square','Square','M2 4h30v12H2z'],['eased','Eased','M2 6q0-2 2-2h26q2 0 2 2v10H2z'],['bevel','Bevel','M2 9l5-5h20l5 5v7H2z'],['bullnose','Bullnose','M8 4h18a6 6 0 0 1 0 12H8A6 6 0 0 1 8 4z'],['ogee','Ogee','M2 4h24q6 0 3 4t3 8H2z']];
+$('#edges').innerHTML=EDGES.map(([k,l,d])=>`<button data-e="${k}" class="${k==='eased'?'on':''}"><svg viewBox="0 0 34 20"><path d="${d}" fill="currentColor" opacity=".85"/></svg>${l}</button>`).join('');
+$('#edges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;island.dataset.edge=b.dataset.e;$$('#edges button').forEach(x=>x.classList.toggle('on',x===b));vis.vry+=3;toast(b.textContent.trim()+' edge')});
+const CABS=[['#f3f2ef','Warm White'],['#2a2e33','Graphite'],['#22344d','Navy'],['#b48a5e','Natural Oak'],['#8e9b85','Sage']];
+$('#cabs').innerHTML=CABS.map(([c,n],i)=>`<button data-c="${c}" data-n="${n}" class="${i?'':'on'}" style="background:${c}" aria-label="${n}"></button>`).join('');
+$('#cabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;island.style.setProperty('--cab',b.dataset.c);$('#cabName').textContent=b.dataset.n;$$('#cabs button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#vAdd').onclick=()=>{if(samples.includes(vis.st.id)){samples=samples.filter(x=>x!==vis.st.id);saveSamples();toast('Removed from samples')}else addSample(vis.st,$('#vstage'))};
+$('#vQuote').addEventListener('click',()=>{if(vis.st&&!samples.includes(vis.st.id)){samples.push(vis.st.id);saveSamples();bump()}});
+
+/* ================= REVIEWS / LOCATIONS ================= */
+$('#rtrack').innerHTML=REVIEWS.map(([n,q])=>`<div class="rcard"><div class="st">★★★★★</div><q>${esc(q)}</q><div class="who"><span class="av">${n[0]}</span><div><b>${esc(n)}</b><small>Google review</small></div></div></div>`).join('')+
+ `<a class="rcard" href="https://maps.google.com/?cid=4033521541335768632" target="_blank" rel="noopener" style="background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between"><div class="st">★★★★★</div><q style="font-size:26px">Read all 77 reviews on Google</q><span style="color:var(--orange);font-weight:600">Open Google Maps →</span></a>`;
+(()=>{const tr=$('#rtrack');let d=null;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,s:tr.scrollLeft}});addEventListener('pointermove',e=>{if(d){tr.scrollLeft=d.s-(e.clientX-d.x)}});addEventListener('pointerup',()=>d=null)})();
+
+function isOpen(l){
+  // showroom hours in local (Mountain/Central) time — approximate using America/Edmonton or Regina
+  try{const tz=l.city==='Saskatoon'?'America/Regina':'America/Edmonton';
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.find(p=>p.type==='weekday').value);
+    const h=+parts.find(p=>p.type==='hour').value%24+(+parts.find(p=>p.type==='minute').value)/60;
+    return l.hours.some(([a,b,o,c])=>wd>=a&&wd<=b&&h>=o&&h<c);}catch(e){return null}
+}
+$('#lgrid').innerHTML=LOCS.map(l=>{const o=isOpen(l);return `<div class="lcard rv"><div class="city">${l.city}<span>${l.tag}</span></div>
+  <address>A1 Granite &amp; Marble Ltd.<br>${l.addr}</address>
+  <a class="ph" href="tel:${l.tel}">☎ ${l.ph}</a>
+  <div class="hrs">${o===null?'':`<div class="open ${o?'yes':''}"><i></i>${o?'Open now':'Closed now'}</div>`}${l.htxt}<br>Fax (403) 264-9997</div>
+  <a class="map" href="${l.map}" target="_blank" rel="noopener">Location map ↗</a></div>`}).join('');
+$('#areas').innerHTML=Object.entries(AREAS).map(([k,arr])=>`<div><b>${k} area</b>${arr.map(a=>`<a href="https://a1granite.com/areas-we-serve/${a.toLowerCase().replace(/\.|\s+/g,m=>m===' '?'-':'').replace(/\s/g,'-')}/" target="_blank" rel="noopener">${a}</a>`).join(' · ')}</div>`).join('');
+
+/* quote form → email */
+$('#qform').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const stones=samples.map(id=>{const s=STONES.find(x=>x.id===id);return `${s.name} (${CATS[s.cat].label})`});
+  const body=`Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nNearest showroom: ${f.get('city')}\nProject: ${f.get('proj')}\nStones I like: ${stones.join(', ')||'—'}\n\n${f.get('msg')}`;
+  location.href=`mailto:info@a1granite.com?subject=${encodeURIComponent('Countertop quote request — '+f.get('proj'))}&body=${encodeURIComponent(body)}`;
+  toast('Opening your email app…');
+});
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target);
+  en.target.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,dec=+(el.dataset.d||0),t0=performance.now();(function tick(now){const k=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(dec);if(k<1)requestAnimationFrame(tick)})(t0)})}),{threshold:.15});
+$$('.rv,#steps').forEach(el=>io.observe(el));
+
+/* init */
+function onResize(){layout();scaleVis();setKnob()}
+addEventListener('resize',onResize);
+onResize();
+books.forEach(b=>{Object.assign(b.p,{x:W/2,y:H*.52,s:.15,o:0,rz:b.tilt})});
+renderSamples();renderSw();setVis(sid('quartzite','Taj-Mahal'));
+requestAnimationFrame(frame);
+document.fonts&&document.fonts.ready.then(setKnob);
+})();
+</script>
+</body>
+</html>
